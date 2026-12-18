@@ -65,7 +65,7 @@ RULE-SET,https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/polyma
 
 ## IBKR 独立规则集
 
-`ibkr.list` 独立于 `allinone.list`，包含 26 条 IBKR 相关域名后缀规则，不包含通用第三方服务。尚未经过实际 App 流量抓包验证。
+`ibkr.list` 独立于 `allinone.list`，包含 24 条 IBKR 相关域名后缀规则（含官方香港备用域名 `interactivebrokers.hk`），不包含通用第三方服务。尚未经过实际 App 流量抓包验证。
 
 在 `[Rule]` 段中添加以下规则，并放在通用规则和 `FINAL` 之前：
 
