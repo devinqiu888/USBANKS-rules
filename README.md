@@ -7,6 +7,7 @@
 | 文件 | 主要作用 | Raw 链接 |
 | --- | --- | --- |
 | [`allinone.list`](./allinone.list) | 美国银行及信用卡相关域名的 Surge 分流规则集，将匹配流量交给指定策略组处理。 | [获取规则集](https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/allinone.list) |
+| [`ibkr.list`](./ibkr.list) | Interactive Brokers（盈透证券）独立分流规则。 | [获取规则集](https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/ibkr.list) |
 | [`polymarket.list`](./polymarket.list) | Polymarket 独立分流规则，覆盖主站及对应子域名。 | [获取规则集](https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/polymarket.list) |
 | [`chase-itin.sgmodule`](./chase-itin.sgmodule) | Chase ITIN Surge 模块，用于实现下方网站攻略中的在线账户注册请求修改功能。安装模块即可加载配套脚本，无需单独安装脚本。 | [安装模块](https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/chase-itin.sgmodule) |
 
@@ -61,6 +62,18 @@ RULE-SET,https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/polyma
 ```
 
 将 `Proxy` 替换为已有的策略或策略组名称。各设备订阅同一链接，后续刷新此规则集即可同步更新。
+
+## IBKR 独立规则集
+
+`ibkr.list` 独立于 `allinone.list`，包含 26 条 IBKR 相关域名后缀规则，不包含通用第三方服务。尚未经过实际 App 流量抓包验证。
+
+在 `[Rule]` 段中添加以下规则，并放在通用规则和 `FINAL` 之前：
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/devinqiu888/USBANKS-rules/main/ibkr.list,IBKR
+```
+
+`IBKR` 须为已有策略或策略组名称，也可替换为其他现有策略。
 
 ## Chase ITIN 模块（可选）
 
